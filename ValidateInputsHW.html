@@ -1,0 +1,41 @@
+<html>
+<head>
+<title>Form Validation</title>
+
+  <script>
+    function validateForm() {
+      // Get form values
+      var name = document.forms["myForm"]["fname"].value;
+      var age = document.forms["myForm"]["id1"].value;
+
+      // Check if name is empty
+      if (name == "") {
+        alert("Name cannot be empty");
+        return false;
+      }
+
+      // Check if age is empty or less than 18
+      if (age == "" || age < 18) {
+        alert("Age must be 18 or older and cannot be empty");
+        return false;
+      }
+
+      // Success
+      alert("Successfully logged in");
+      return true;
+    }
+  </script>
+</head>
+<body>
+  <h2>Activity Form</h2>
+  <p>Please enter your details below:</p>
+
+  <form name="myForm" onsubmit="return validateForm()">
+    Name: <input type="text" name="fname"><br><br>
+    Age: <input id="id1" type="number" min="18"><br><br>
+    <input type="submit" value="Login">
+  </form>
+
+  <p id="message"></p>
+</body>
+</html>
